@@ -10,8 +10,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LevelRenderer.class)
 public class LevelRendererMixin implements SwayLevelRendererExtension {
-	//? 26.3{
+	//? 26.4{
 	@Inject(method = "render", at = @At("HEAD"))
+	private void sway$render(
+			com.mojang.blaze3d.resource.GraphicsResourceAllocator resourceAllocator,
+			boolean renderOutline,
+			net.minecraft.client.renderer.state.level.CameraRenderState cameraState,
+			com.mojang.renderpearl.api.buffers.GpuBufferSlice terrainFog,
+			boolean consistentDepthRequired,
+			CallbackInfo ci
+	) {
+		sway$markedSections.clear();
+		SwayEngine.update();
+	}
+	//?}
+	//? 26.3{
+	/*@Inject(method = "render", at = @At("HEAD"))
 	private void sway$render(
 			com.mojang.blaze3d.resource.GraphicsResourceAllocator resourceAllocator,
 			boolean renderOutline,
@@ -25,7 +39,7 @@ public class LevelRendererMixin implements SwayLevelRendererExtension {
 		sway$markedSections.clear();
 		SwayEngine.update();
 	}
-	//?}
+	*///?}
 	//? 26.2{
 	/*@Inject(method = "render", at = @At("HEAD"))
 	private void sway$render(
@@ -40,8 +54,8 @@ public class LevelRendererMixin implements SwayLevelRendererExtension {
 	) {
 		sway$markedSections.clear();
 		SwayEngine.update();
-	}*/
-	//?}
+	}
+	*///?}
 	//? <26.2{
 	/*@Inject(method = "renderLevel", at = @At("HEAD"))
 	private void sway$renderLevel(CallbackInfo ci) {

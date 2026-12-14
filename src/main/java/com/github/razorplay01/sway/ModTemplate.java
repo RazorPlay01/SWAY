@@ -18,9 +18,9 @@ import com.github.razorplay01.sway.platform.fabric.FabricPlatform;
 @SuppressWarnings("LoggingSimilarMessage")
 public class ModTemplate {
 
-	public static final String MOD_ID = /*$ mod_id*/ "sway";
-	public static final String MOD_VERSION = /*$ mod_version*/ "2.4.5";
-	public static final String MOD_FRIENDLY_NAME = /*$ mod_name*/ "SWAY";
+	public static final String MOD_ID = /*$ mod_id*/"sway";
+	public static final String MOD_VERSION = /*$ mod_version*/"2.4.5";
+	public static final String MOD_FRIENDLY_NAME = /*$ mod_name*/"SWAY";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	private static final Platform PLATFORM = createPlatformInstance();
@@ -29,7 +29,7 @@ public class ModTemplate {
 		LOGGER.info("Initializing {} on {}", MOD_ID, ModTemplate.xplat().loader());
 		LOGGER.debug("{}: { version: {}; friendly_name: {} }", MOD_ID, MOD_VERSION, MOD_FRIENDLY_NAME);
 		SwayConfig.load();
-		//SwayRegistry.initialize();
+		SwayRegistry.initialize();
 	}
 
 	public static void onInitializeClient() {

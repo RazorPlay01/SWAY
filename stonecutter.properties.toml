@@ -1,7 +1,7 @@
 mod.id = "sway"
 mod.name = "SWAY"
 mod.group = "com.github.razorplay01"
-mod.version = "2.4.5"
+mod.version = "2.5.0"
 mod.channel_tag = ""
 mod.description = "Realistic foliage interaction and deformation for Minecraft."
 mod.authors = ["RazorPlay01"]
@@ -20,7 +20,7 @@ name = "RazorPlay01"
 url = "https://github.com/razorplay01"
 
 [fabric]
-deps.fabric-loader = "0.19.5"
+deps.fabric-loader = "0.20.1"
 
 [fabric."1.19.2"]
 deps.minecraft = "1.19.2"
@@ -65,6 +65,11 @@ deps.minecraft = "26.3"
 deps.fabric-api = "0.161.0+26.3"
 deps.modmenu = "21.0.0-beta.1"
 
+[fabric."26.4"]
+deps.minecraft = "26.4"
+deps.fabric-api = "0.169.3+26.4"
+deps.modmenu = "22.0.0-rc.1"
+
 [forge]
 
 [forge."1.19.2"]
@@ -103,3 +108,7 @@ deps.neoforge = "26.2.0.8-beta"
 [neoforge."26.3"]
 deps.minecraft = "26.3"
 deps.neoforge = "26.3.0.7-beta"
+
+[neoforge."26.4"]
+deps.minecraft = "26.4"
+deps.neoforge = "26.4.0.19-beta"
